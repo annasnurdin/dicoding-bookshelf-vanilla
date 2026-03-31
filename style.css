@@ -1,0 +1,167 @@
+
+:root {
+    --bg-color: #1a1a1a;
+    --text-color: #78e08f;
+   
+    --border-color: #78e08f;
+    --danger-color: #ff4757;
+    --bg-highlight: #2c2c2c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Courier New", Courier, monospace;
+    line-height: 1.4;
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+header {
+    margin-bottom: 40px;
+    border-bottom: 2px dashed var(--border-color);
+    padding-bottom: 10px;
+}
+
+header h1 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+section h2 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    display: inline-block;
+    padding: 2px 8px;
+    margin-bottom: 15px;
+}
+
+
+form {
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    background-color: var(--bg-highlight);
+}
+
+form div,
+form label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    font-family: inherit;
+    margin-bottom: 15px;
+}
+
+input:focus {
+    outline: none;
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+input[type="checkbox"] {
+    accent-color: var(--text-color);
+    transform: scale(1.5);
+    margin-left: 10px;
+}
+
+
+button {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    font-family: inherit;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.1s linear;
+}
+
+button:hover,
+button:active {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+#bookFormSubmit,
+#searchSubmit {
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+[data-testid="bookItem"] {
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--border-color);
+}
+
+[data-testid="bookItemTitle"] {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+[data-testid="bookItemTitle"]::before {
+    content: "> ";
+}
+
+[data-testid="bookItemAuthor"],
+[data-testid="bookItemYear"] {
+    margin-bottom: 5px;
+}
+
+[data-testid="bookItem"] div {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+[data-testid="bookItemDeleteButton"] {
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+}
+
+[data-testid="bookItemDeleteButton"]:hover {
+    background-color: var(--danger-color);
+    color: var(--bg-color);
+}
+
+
+#incompleteBookList:empty::after,
+#completeBookList:empty::after {
+    content: "[ RAK KOSONG ]";
+    display: block;
+    opacity: 0.5;
+    margin-top: 10px;
+}
